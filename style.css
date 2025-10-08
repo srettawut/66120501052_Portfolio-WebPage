@@ -1,0 +1,184 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Nunito', sans-serif;
+}
+
+body {
+    background-color: #121212;
+    color: #E0E0E0;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+#sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px; /* ซ่อน sidebar ตอนเริ่ม */
+    width: 250px;
+    height: 100%;
+    background-color: #1E1E1E;
+    padding: 60px 20px 20px 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 1000;
+}
+
+/* Sidebar Buttons */
+#sidebar button {
+    background-color: #FF6F61;
+    margin-top: 15px;
+    margin-bottom: -15px;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#sidebar button:hover {
+    background-color: #FFAB91;
+}
+
+/* Main Content push effect */
+#main-content {
+    transition: margin-left 0.3s;
+}
+
+#hamburger {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 1001;
+    color: #FF6F61;
+}
+
+.grid-container1,
+.grid-container2,
+.grid-container3,
+.grid-container4,
+.grid-container5,
+.project-container1,
+.project-container2,
+.project-container3,
+.project-container4{
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #1E1E1E;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.projectTitle{
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 10px;
+    background-color: #1E1E1E;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.grid-container2>div{
+    font-size: 1.1rem;
+}
+
+#title {
+    font-size: 3rem;
+    font-weight: 800;
+    text-align: center;
+    color: #FF6F61;
+}
+
+#myimg img{
+    border: solid 8px #4b4a4a;
+    border-radius: 12px;
+    width: 500px;
+    display:block;
+    margin:0 auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+#name,#nickname,#grade{
+    font-weight: bold;
+    color:#FF6F61;
+}
+
+#myskill,
+#myinterest,
+#hobby,
+#sns {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #FF6F61;
+}
+
+.projectname{
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #FF6F61;
+}
+
+ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+ul li {
+    padding: 6px 0;
+    position: relative;
+}
+
+ul li::before {
+    content: '•';
+    position: absolute;
+    left: -15px;
+    color: #FF6F61;
+}
+
+ul li ul li::before {
+    content: '–';
+    left: -15px;
+    color: #FFAB91;
+}
+
+#fblogo ,#iglogo {
+    width: 32px;
+    margin-right:8px;
+    vertical-align:middle;
+}
+
+a {
+    color: #FF6F61;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #FFAB91;
+}
+
+@media (max-width: 600px) {
+    #title {
+        font-size: 2.2rem;
+    }
+
+    .grid-container1,
+    .grid-container2,
+    .grid-container3,
+    .grid-container4,
+    .gird-container5 {
+        padding: 15px;
+        margin: 20px 10px;
+    }
+}
