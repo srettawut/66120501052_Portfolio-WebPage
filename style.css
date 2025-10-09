@@ -15,7 +15,7 @@ body {
 #sidebar {
     position: fixed;
     top: 0;
-    left: -250px; /* ซ่อน sidebar ตอนเริ่ม */
+    left: -250px; /* Hide side bar at start */
     width: 250px;
     height: 100%;
     background-color: #1E1E1E;
@@ -28,8 +28,7 @@ body {
     z-index: 1000;
 }
 
-/* Sidebar Buttons */
-#sidebar button {
+#sidebar button,#nextButton,#backButton {
     background-color: #FF6F61;
     margin-top: 15px;
     margin-bottom: -15px;
@@ -42,11 +41,21 @@ body {
     transition: background 0.3s;
 }
 
-#sidebar button:hover {
+#nextButton,#backButton{
+    float:right;
+    margin-top:-10px;
+    margin-right:20px;
+    margin-bottom:25px;
+    font-size: 1.5rem;
+    padding-left:20px;
+    padding-right:20px;
+    font-weight:bold;
+}
+
+#sidebar button:hover,#nextButton:hover,#backButton:hover {
     background-color: #FFAB91;
 }
 
-/* Main Content push effect */
 #main-content {
     transition: margin-left 0.3s;
 }
@@ -66,10 +75,12 @@ body {
 .grid-container3,
 .grid-container4,
 .grid-container5,
+.grid-container6,
 .project-container1,
 .project-container2,
 .project-container3,
-.project-container4{
+.project-container4,
+.project-container5{
     max-width: 900px;
     margin: 40px auto;
     padding: 20px;
@@ -107,6 +118,16 @@ body {
     box-shadow: 0 4px 12px rgba(0,0,0,0.5);
 }
 
+.projectimg{
+    width:800px;
+    border-radius: 50px;
+    border: solid 3px #FFAB91;
+    display:block;
+    margin: 0px auto;
+    margin-bottom: 15px;
+
+}
+
 #name,#nickname,#grade{
     font-weight: bold;
     color:#FF6F61;
@@ -115,7 +136,8 @@ body {
 #myskill,
 #myinterest,
 #hobby,
-#sns {
+#sns,
+#assignment{
     font-size: 1.8rem;
     font-weight: 700;
     margin-bottom: 15px;
@@ -125,8 +147,10 @@ body {
 .projectname{
     font-size: 1.8rem;
     font-weight: 700;
-    margin-bottom: 15px;
+    margin-bottom: 25px;
     color: #FF6F61;
+    margin-left:20px;
+    
 }
 
 ul {
@@ -152,10 +176,43 @@ ul li ul li::before {
     color: #FFAB91;
 }
 
-#fblogo ,#iglogo {
+.assignment-list{
+    list-style: none;
+    padding-left: 0;
+}
+
+.assignment-list li{
+    margin: 8px 0;
+    font-size: 1.1rem;
+    position: relative;
+    padding-left: 1.5em;
+}
+
+.assignment-list li::before {
+  content: "➜";
+  position: absolute;
+  left: 0;
+  color: #E0E0E0;
+  animation: moveArrow 1s ease-in-out infinite alternate;
+}
+
+#fblogo ,#iglogo, #osulogo,#ytlogo {
     width: 32px;
     margin-right:8px;
     vertical-align:middle;
+}
+
+#ytlogo{
+    width:42px;
+    margin-left:30px;
+}
+
+#osulogo{
+    width:45px;
+    margin-top:5px;
+    margin-left:-6px;
+    margin-right:1px;
+
 }
 
 a {
@@ -166,6 +223,12 @@ a {
 
 a:hover {
     color: #FFAB91;
+}
+
+@keyframes moveArrow {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
 }
 
 @media (max-width: 600px) {
